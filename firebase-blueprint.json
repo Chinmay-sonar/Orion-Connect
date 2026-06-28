@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Issue": {
+      "title": "Urban Issue",
+      "description": "A civic issue reported by a user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Short summary of the issue" },
+        "description": { "type": "string", "description": "Detailed explanation" },
+        "category": { "type": "string", "description": "Infrastructure, Sanitation, etc." },
+        "status": { "type": "string", "enum": ["reported", "verified", "in-progress", "resolved"] },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "media": { "type": "array", "description": "URLs to images or videos" },
+        "authorId": { "type": "string", "description": "UID of the reporting user" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "pointsValue": { "type": "number", "description": "Points awarded for this contribution" }
+      },
+      "required": ["title", "category", "status", "authorId", "createdAt"]
+    },
+    "UserStats": {
+      "title": "User Statistics",
+      "description": "Aggregated civic impact data for a user.",
+      "type": "object",
+      "properties": {
+        "points": { "type": "number", "description": "Total resonance points" },
+        "rank": { "type": "string" },
+        "streak": { "type": "number" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "unlockedRewards": { "type": "array", "description": "IDs of unlocked rewards" }
+      },
+      "required": ["points", "rank"]
+    }
+  },
+  "firestore": {
+    "issues": {
+      "schema": "Issue",
+      "description": "Global collection of all reported urban issues."
+    },
+    "userStats/{userId}": {
+      "schema": "UserStats",
+      "description": "Private stats for each user."
+    }
+  }
+}

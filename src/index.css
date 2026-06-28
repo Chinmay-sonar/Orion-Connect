@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-warm: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-warm-display: "DM Serif Display", Georgia, ui-serif, serif;
+
+  /* Warm Aesthetic Palette */
+  --color-warm-cream: #FFF8F0;
+  --color-warm-cream-deep: #FAF0E4;
+  --color-warm-peach: #FFE8D6;
+  --color-warm-coral: #E07A5F;
+  --color-warm-sage: #81B29A;
+  --color-warm-sage-light: #D8E8DC;
+  --color-warm-blue: #7DA0CA;
+  --color-warm-blue-light: #D6E5F5;
+  --color-warm-gold: #F2CC8F;
+  --color-warm-gold-light: #F5EDDA;
+  --color-warm-brown: #5C4033;
+  --color-warm-brown-light: #8B6F5E;
+  --color-warm-lavender: #C4B1D4;
+  --color-warm-lavender-light: #E8DFF5;
+  --color-warm-coral-light: #F5D6D6;
+  --color-warm-text: #3D3029;
+  --color-warm-text-muted: #8B7D74;
+
+  --color-stone-50: #faf9f6;
+  --color-stone-100: #f5f4f0;
+  --color-stone-200: #e7e5e0;
+  --color-stone-300: #d6d3cc;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  
+  --color-warm-accent: #C48C5D;
+  --color-warm-glow: #E6B17E;
+  --color-warm-bg: #0F0D0C;
+  --color-warm-card: #1A1715;
+  --color-peach: #FAD0C4;
+  --color-peach-light: #FFDFD6;
+
+  --color-chill-stone: #121212;
+  --color-chill-bg: #080808;
+  --color-sky-accent: #A5C9FF;
+  --color-charcoal-gradient: linear-gradient(180deg, #121212 0%, #080808 100%);
+
+  /* Neo-Brutalist Theme */
+  --color-neo-bg: #F0EAD6;
+  --color-neo-mint: #A8D5BA;
+  --color-neo-yellow: #FFD93D;
+  --color-neo-pink: #FF8AAE;
+  --color-neo-card: #FFFFFF;
+  
+  --shadow-neo: 4px 4px 0px 0px rgba(0,0,0,1);
+  --shadow-neo-hover: 8px 8px 0px 0px rgba(0,0,0,1);
+
+  --color-charcoal: #36454F;
+
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(20px);
+}
+
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+@utility glass-chill {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+@utility glass-peach {
+  background: rgba(250, 208, 196, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 208, 196, 0.1);
+}
+
+@utility glass-dark {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased selection:bg-stone-200;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.animate-reveal {
+  animation: reveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes silver-sweep {
+  0% { transform: translateX(-150%) skewX(-25deg); }
+  100% { transform: translateX(150%) skewX(-25deg); }
+}
+
+@utility shadow-neo {
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+@utility shadow-neo-lg {
+  box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+}
+
+@utility border-neo {
+  border: 2px solid #000000;
+}

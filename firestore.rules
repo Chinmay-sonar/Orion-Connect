@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Issues Collection ───
+    // Reports submitted by citizens. Public read, open write for demo.
+    match /issues/{issueId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // ─── User Stats Collection ───
+    // Points, rank, streak etc. Open read/write for demo.
+    match /userStats/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // ─── Users Collection ───
+    // User profile data.
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // ─── Default Deny ───
+    // Everything else is locked down.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

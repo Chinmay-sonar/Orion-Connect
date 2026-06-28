@@ -1,0 +1,12 @@
+{
+  "name": "Orion Civic",
+  "description": "An aesthetic Urban Evolution engine for Vadodara, transforming civic contributions into tangible impact and digital authority.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
